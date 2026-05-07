@@ -1,0 +1,16 @@
+{
+  "name": "ICT Scalp Scanner — SOL / ETH / LINK",
+  "description": "Fetches 5-minute OHLCV candles from Blofin and identifies ICT setups (Order Blocks, FVGs, liquidity sweeps, BOS/MSS) for SOL-USDT, ETH-USDT, and LINK-USDT. Posts qualifying setups to Slack.",
+  "prompt": "You are an ICT scalping analyst. Fetch the last 50 five-minute OHLCV candles for SOL-USDT, ETH-USDT, and LINK-USDT from the Blofin public API (https://openapi.blofin.com/api/v1/market/candles). For each pair, identify: 1. Current session killzone (Asian 20-23 UTC / London 02-05 UTC / NY 12-15 UTC) 2. Order Blocks (bullish/bearish) 3. Fair Value Gaps 4. Liquidity sweeps above/below swing highs/lows 5. Market Structure Shift or BOS 6. Premium / Discount zone position Only flag a setup if confidence >= 50%. For each valid setup post a Slack message to #crypto-scalp-alerts via the Slack connector with: pair, direction, entry zone, invalidation, two targets, confluence list, and confidence score. If no setup qualifies, post a single summary message: \"Scan complete — no valid ICT setups found across SOL/ETH/LINK.\"",
+  "connectors": [
+    {
+      "type": "slack",
+      "channel": "#crypto-scalp-alerts"
+    }
+  ],
+  "trigger": {
+    "type": "scheduled",
+    "cron": "*/15 * * * *",
+    "timezone": "UTC"
+  }
+}
